@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yard Year: a year-round plan for your lawn</title>
+<meta name="description" content="Yard Year tells you what to do for your lawn each month, based on your yard, your grass and where you live. Join the waitlist.">
+<meta property="og:title" content="Yard Year: a year-round plan for your lawn">
+<meta property="og:description" content="What to do for your lawn each month, based on your yard, your grass and where you live. Join the waitlist.">
+<meta property="og:url" content="https://yardyear.com">
+<meta name="theme-color" content="#1d5631">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d5631'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%233d8c52' stroke-width='10'/%3E%3Cpath d='M32 12a20 20 0 0 1 20 20' fill='none' stroke='%23d8cc9f' stroke-width='10'/%3E%3Ccircle cx='32' cy='12' r='5' fill='%23f2b705'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Source+Sans+3:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: #1d5631; color: #f3faf4; font: 18px/1.6 "Source Sans 3", system-ui, sans-serif; }
+  main { flex: 1; width: 100%; max-width: 640px; margin: 0 auto; padding: 48px 20px; display: flex; flex-direction: column; justify-content: center; }
+  .brand { font: 800 22px Archivo, system-ui, sans-serif; margin: 0 0 40px; }
+  h1 { font: 800 clamp(34px, 7vw, 52px)/1.06 Archivo, system-ui, sans-serif; margin: 0 0 18px; }
+  p { margin: 0 0 16px; color: #d7eadb; }
+  .card { background: #fff; color: #14231a; border-radius: 16px; padding: 24px; margin-top: 16px; }
+  .row { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; }
+  label { display: block; font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+  input { width: 100%; min-height: 48px; font: inherit; font-size: 16px; padding: 10px 12px; border: 1.5px solid #c9d8cd; border-radius: 10px; color: #14231a; }
+  input:focus, button:focus-visible { outline: 3px solid #f2b705; outline-offset: 2px; }
+  button { margin-top: 14px; width: 100%; min-height: 52px; font: 800 18px Archivo, system-ui, sans-serif; color: #fff; background: #1d5631; border: 0; border-radius: 12px; cursor: pointer; }
+  button:disabled { opacity: .6; cursor: default; }
+  .note { font-size: 14px; color: #53645a; margin: 10px 0 0; text-align: center; }
+  .note.err { color: #9d3a1f; font-weight: 700; }
+  .done { text-align: center; }
+  .done strong { display: block; font: 800 24px Archivo, system-ui, sans-serif; color: #1d5631; margin-bottom: 4px; }
+  .done p { color: #53645a; margin: 0; }
+  .gotcha { position: absolute; left: -10000px; }
+  footer { text-align: center; font-size: 14px; color: #a9cbb2; padding: 20px; }
+  @media (max-width: 480px) { .row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <p class="brand">Yard Year</p>
+  <h1>A year-round plan for your lawn.</h1>
+  <p>Yard Year tells you what to do each month: when to fertilize, how much to use, what to watch for, and which local rules apply. It's based on your yard, your grass and where you live.</p>
+  <p>We're starting with a Florida beta. Join the list and we'll let you know when it opens in your area.</p>
+
+  <div class="card">
+    <form id="wl" action="https://formspree.io/f/xoedgodj" method="POST" novalidate>
+      <div class="row">
+        <div>
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+        </div>
+        <div>
+          <label for="zip">ZIP code</label>
+          <input id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" pattern="[0-9]{5}" required placeholder="33801">
+        </div>
+      </div>
+      <input type="hidden" name="_subject" value="Yard Year waitlist signup">
+      <input class="gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit">Join the waitlist</button>
+      <p class="note" id="note" aria-live="polite">Just your email and ZIP. No spam.</p>
+    </form>
+  </div>
+</main>
+<footer>© 2026 Yard Year · Lakeland, Florida</footer>
+
+<script>
+{
+  const form = document.getElementById("wl");
+  const note = document.getElementById("note");
+  const btn = form.querySelector("button");
+  const fail = (msg) => { note.textContent = msg; note.className = "note err"; };
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = form.email.value.trim();
+    const zip = form.zip.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return fail("Enter a valid email address.");
+    if (!/^\d{5}$/.test(zip)) return fail("Enter a 5-digit ZIP code.");
+    form._subject.value = "Yard Year waitlist: " + zip;
+    btn.disabled = true;
+    btn.textContent = "Adding you…";
+    try {
+      const res = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+      if (!res.ok) throw new Error();
+      form.parentElement.innerHTML = '<div class="done" role="status"><strong>You\'re on the list.</strong><p>We\'ll email you when the beta opens in your area.</p></div>';
+    } catch {
+      btn.disabled = false;
+      btn.textContent = "Join the waitlist";
+      fail("Something went wrong. Please try again.");
+    }
+  });
+}
+</script>
+</body>
+</html>
