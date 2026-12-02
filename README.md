@@ -1,39 +1,19 @@
 # yardyear.com
 
-Landing page and waitlist for Yard Year, a year-round lawn care plan built from your yard. The app itself lives in [dbough/yardyear](https://github.com/dbough/yardyear).
+One-page waitlist site for Yard Year. Visitors enter their email and ZIP, and Formspree emails each signup to Dan. The app lives in [dbough/yardyear](https://github.com/dbough/yardyear).
 
-Next.js (App Router), deployed on Vercel. Waitlist signups go to Formspree.
+## Files
 
-## What's here
+- `index.html`: the whole site (page, styles and form script)
+- `CNAME`: tells GitHub Pages to serve the site at yardyear.com
 
-- `app/page.tsx`: the landing page
-- `app/privacy/page.tsx`: privacy policy for the waitlist
-- `components/WaitlistForm.tsx`: the signup form (email, ZIP, optional grass type, hidden spam trap)
-- `components/YearWheel.tsx`: the year wheel graphic
-- `lib/waitlist.ts`: grass options, validation, Florida ZIP check, Formspree endpoint
+## Hosting (GitHub Pages)
 
-Each signup sends `email`, `zip`, `grass`, `florida` (yes/no, from ZIPs 32004 to 34997), and `source` (`hero` or `footer`). The email subject includes the ZIP and "(Florida)" when it applies, so Florida signups are easy to spot. `_gotcha` is Formspree's spam trap.
+1. Repo Settings > Pages: source "Deploy from a branch," branch `main`, folder `/ (root)`.
+2. Custom domain: `yardyear.com` (the CNAME file sets this), then turn on Enforce HTTPS once the certificate is ready.
+3. DNS: point `yardyear.com` at GitHub Pages (A records to 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153, and a `www` CNAME to `dbough.github.io`).
+4. Formspree: add `yardyear.com` to the form's allowed domains.
 
-## Run it
+## Form
 
-```bash
-npm install
-npm run dev
-```
-
-No environment variables needed.
-
-## Deploy
-
-Import the repo in Vercel and deploy (defaults are fine). Then add `yardyear.com` under Project Settings > Domains and point your DNS at Vercel.
-
-In Formspree, add `yardyear.com` (and your Vercel preview domain if you want to test there) to the form's allowed domains.
-
-## Before launch
-
-- Make sure `hello@yardyear.com` (used on the privacy page) receives mail, or change it in `app/privacy/page.tsx`.
-- Read the privacy page and FAQ wording; they say the beta is free and emails aren't sold.
-
-## Exporting the list
-
-Formspree dashboard > the form > Submissions > Export (CSV).
+Posts to `https://formspree.io/f/xoedgodj` with `email` and `zip`. The email subject is "Yard Year waitlist: ZIP". `_gotcha` is Formspree's spam trap. Without JavaScript the form still posts and Formspree shows its own thank-you page.
