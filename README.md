@@ -5,12 +5,17 @@ One-page waitlist site for Yard Year. Visitors enter their email and ZIP, and Fo
 ## Files
 
 - `index.html`: the whole site (page, styles and form script)
-- `CNAME`: tells GitHub Pages to serve the site at yardyear.com
+- `CNAME`: the custom domain, yardyear.com
+- `.github/workflows/pages.yml`: deploys the site to GitHub Pages
 
-## Hosting (GitHub Pages)
+## Hosting (GitHub Pages via GitHub Actions)
 
-1. Repo Settings > Pages: source "Deploy from a branch," branch `main`, folder `/ (root)`.
-2. Custom domain: `yardyear.com` (the CNAME file sets this), then turn on Enforce HTTPS once the certificate is ready.
+Every push to `main` runs the workflow, which publishes `index.html` and `CNAME`. You can also run it by hand from the Actions tab.
+
+One-time setup:
+
+1. Repo Settings > Pages: under Build and deployment, set Source to **GitHub Actions**.
+2. Same page, Custom domain: enter `yardyear.com` and save. (With Actions deploys, this setting is what GitHub uses; the CNAME file is kept as a record.) Turn on Enforce HTTPS once the certificate is ready.
 3. DNS: point `yardyear.com` at GitHub Pages (A records to 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153, and a `www` CNAME to `dbough.github.io`).
 4. Formspree: add `yardyear.com` to the form's allowed domains.
 
