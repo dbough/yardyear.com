@@ -22,4 +22,4 @@ One-time setup:
 
 ## Form
 
-Both forms on the page post to `https://formspree.io/f/xoedgodj` with `email`, `zip`, `grass`, `florida` (yes/no, from ZIPs 32004 to 34997) and `source` (`hero` or `footer`). The email subject is "Yard Year waitlist: ZIP", with "(Florida)" added when it applies. `_gotcha` is Formspree's spam trap. Without JavaScript the forms still post and Formspree shows its own thank-you page.
+Both forms on the page post to `https://formspree.io/f/xnpdeejd` with `email`, `zip`, `grass`, `florida` (yes/no, from ZIPs 32004 to 34997) and `source` (`hero` or `footer`). The email subject is "Yard Year waitlist: ZIP", with "(Florida)" added when it applies. `_gotcha` is Formspree's spam trap. Without JavaScript the forms still post and Formspree shows its own thank-you page.
