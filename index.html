@@ -4,92 +4,175 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yard Year: a year-round plan for your lawn</title>
-<meta name="description" content="Yard Year tells you what to do for your lawn each month, based on your yard, your grass and where you live. Join the waitlist.">
+<meta name="description" content="Yard Year uses photos and a satellite view of your yard to tell you what to do each month: when to feed, how much, what to watch for, and which local rules apply. Florida beta coming soon.">
 <meta property="og:title" content="Yard Year: a year-round plan for your lawn">
-<meta property="og:description" content="What to do for your lawn each month, based on your yard, your grass and where you live. Join the waitlist.">
+<meta property="og:description" content="Yard Year uses photos and a satellite view of your yard to tell you what to do each month: when to feed, how much, what to watch for, and which local rules apply. Florida beta coming soon.">
 <meta property="og:url" content="https://yardyear.com">
+<meta property="og:site_name" content="Yard Year">
 <meta name="theme-color" content="#1d5631">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d5631'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%233d8c52' stroke-width='10'/%3E%3Cpath d='M32 12a20 20 0 0 1 20 20' fill='none' stroke='%23d8cc9f' stroke-width='10'/%3E%3Ccircle cx='32' cy='12' r='5' fill='%23f2b705'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Source+Sans+3:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap" rel="stylesheet">
 <style>
-  * { box-sizing: border-box; }
-  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: #1d5631; color: #f3faf4; font: 18px/1.6 "Source Sans 3", system-ui, sans-serif; }
-  main { flex: 1; width: 100%; max-width: 640px; margin: 0 auto; padding: 48px 20px; display: flex; flex-direction: column; justify-content: center; }
-  .brand { font: 800 22px Archivo, system-ui, sans-serif; margin: 0 0 40px; }
-  h1 { font: 800 clamp(34px, 7vw, 52px)/1.06 Archivo, system-ui, sans-serif; margin: 0 0 18px; }
-  p { margin: 0 0 16px; color: #d7eadb; }
-  .card { background: #fff; color: #14231a; border-radius: 16px; padding: 24px; margin-top: 16px; }
-  .row { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; }
-  label { display: block; font-weight: 700; font-size: 15px; margin-bottom: 4px; }
-  input { width: 100%; min-height: 48px; font: inherit; font-size: 16px; padding: 10px 12px; border: 1.5px solid #c9d8cd; border-radius: 10px; color: #14231a; }
-  input:focus, button:focus-visible { outline: 3px solid #f2b705; outline-offset: 2px; }
-  button { margin-top: 14px; width: 100%; min-height: 52px; font: 800 18px Archivo, system-ui, sans-serif; color: #fff; background: #1d5631; border: 0; border-radius: 12px; cursor: pointer; }
-  button:disabled { opacity: .6; cursor: default; }
-  .note { font-size: 14px; color: #53645a; margin: 10px 0 0; text-align: center; }
-  .note.err { color: #9d3a1f; font-weight: 700; }
-  .done { text-align: center; }
-  .done strong { display: block; font: 800 24px Archivo, system-ui, sans-serif; color: #1d5631; margin-bottom: 4px; }
-  .done p { color: #53645a; margin: 0; }
-  .gotcha { position: absolute; left: -10000px; }
-  footer { text-align: center; font-size: 14px; color: #a9cbb2; padding: 20px; }
-  @media (max-width: 480px) { .row { grid-template-columns: 1fr; } }
+/* Yard Year landing page
+   Turf green band, white ground, straw for dormant, sun yellow accent.
+   Archivo for headings, Source Sans 3 for text. */
+:root {
+  --turf: #1d5631;
+  --turf-deep: #143f23;
+  --grow: #3d8c52;
+  --straw: #d8cc9f;
+  --sun: #f2b705;
+  --ink: #14231a;
+  --mut: #53645a;
+  --line: #d5e1d8;
+  --tint: #eef5ef;
+  --bg: #ffffff;
+  --warn: #9d3a1f;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 "Source Sans 3", system-ui, sans-serif; overflow-x: clip; }
+h1, h2, h3 { font-family: Archivo, system-ui, sans-serif; line-height: 1.08; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(36px, 5.4vw, 58px); font-weight: 800; letter-spacing: -0.01em; }
+h2 { font-size: clamp(28px, 3.4vw, 40px); font-weight: 800; margin-bottom: 16px; }
+h3 { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+p { margin: 0 0 12px; }
+a { color: inherit; }
+.small { font-size: 15px; }
+.muted { color: var(--mut); }
+.wrap { max-width: 1180px; margin: 0 auto; }
+.narrow { max-width: 760px; }
+.band { padding: clamp(56px, 7vw, 96px) max(5vw, 18px); }
+.tint { background: var(--tint); }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+
+/* Hero */
+.hero { background: var(--turf); color: #f3faf4; padding: 0 max(5vw, 18px) clamp(48px, 6vw, 84px); }
+.top { max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font: 800 22px Archivo, sans-serif; text-decoration: none; color: #fff; }
+.mark { width: 26px; height: 26px; border-radius: 50%; background: conic-gradient(var(--straw) 0 25%, var(--grow) 25% 100%); box-shadow: inset 0 0 0 7px var(--turf); outline: 3px solid var(--sun); outline-offset: -3px; }
+.nav-cta { color: #fff; text-decoration: none; font-weight: 700; padding: 10px 16px; border: 2px solid rgba(255,255,255,.5); border-radius: 999px; }
+.nav-cta:hover { border-color: #fff; }
+.hero-grid { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 4vw, 64px); align-items: center; padding-top: clamp(16px, 4vw, 48px); }
+.eyebrow { display: inline-block; background: var(--sun); color: #2a2000; font-weight: 700; font-size: 15px; padding: 4px 12px; border-radius: 999px; margin-bottom: 18px; }
+.lede { font-size: 19px; color: #d7eadb; max-width: 60ch; margin: 18px 0 26px; }
+.hero-art { text-align: center; }
+.wheel { width: 100%; max-width: 440px; height: auto; display: block; margin: 0 auto; }
+.wl-lbl { font: 700 13px Archivo, sans-serif; }
+.wl-center { font: 800 26px Archivo, sans-serif; fill: #ffffff; }
+.wl-sub { font: 600 14px "Source Sans 3", sans-serif; fill: #cfe5d4; }
+.art-note { font-size: 14px; color: #bcd8c3; margin-top: 12px; }
+
+/* Form */
+.card { background: #fff; color: var(--ink); border-radius: 18px; padding: clamp(18px, 2.4vw, 26px); box-shadow: 0 18px 40px rgba(6, 30, 14, .28); }
+.wl-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1.3fr); gap: 12px; }
+.wl-field label { display: block; font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+.wl input, .wl select { width: 100%; min-height: 48px; font: inherit; font-size: 16px; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); }
+.wl input:focus, .wl select:focus, .wl button:focus-visible, .nav-cta:focus-visible, summary:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+.wl button { margin-top: 14px; width: 100%; min-height: 52px; font: 800 18px Archivo, sans-serif; color: #fff; background: var(--turf); border: 0; border-radius: 12px; cursor: pointer; }
+.wl button:hover { background: var(--turf-deep); }
+.wl button:disabled { opacity: .6; cursor: default; }
+.wl-msg { font-size: 14px; color: var(--mut); margin: 10px 0 0; text-align: center; }
+.wl-msg.err { color: var(--warn); font-weight: 600; }
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.form-done { text-align: center; padding: 8px 4px; }
+.done-title { font: 800 24px Archivo, sans-serif; color: var(--turf); margin-bottom: 6px; }
+
+/* Sample month */
+.lede-dark { font-size: 19px; color: var(--mut); max-width: 52ch; }
+.phone { background: #fff; border: 1px solid var(--line); border-radius: 26px; padding: 22px; box-shadow: 0 20px 50px rgba(20, 35, 26, .12); max-width: 460px; justify-self: center; width: 100%; }
+.phone-head { display: flex; justify-content: space-between; align-items: baseline; font: 800 26px Archivo, sans-serif; padding-bottom: 10px; border-bottom: 3px solid var(--sun); }
+.tasks { list-style: none; margin: 0; padding: 0; }
+.tasks li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.tasks li:last-child { border-bottom: 0; padding-bottom: 0; }
+.tasks b { display: block; }
+.tasks span { color: var(--mut); font-size: 15px; }
+.tag { align-self: start; text-align: center; font-size: 13px; font-weight: 700; border-radius: 6px; padding: 3px 6px; background: var(--tint); color: var(--turf) !important; }
+.tag-feed { background: var(--sun); color: #2a2000 !important; }
+
+/* Steps and features */
+.steps { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); counter-reset: s; }
+.step-n { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--turf); color: #fff; font: 800 20px Archivo, sans-serif; margin-bottom: 14px; }
+.steps p, .feature p { color: var(--mut); }
+.features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 28px; }
+.feature { background: #fff; border-radius: 16px; padding: 22px; border: 1px solid var(--line); }
+
+/* FAQ */
+.faq details { border-top: 1px solid var(--line); padding: 4px 0; }
+.faq details:last-child { border-bottom: 1px solid var(--line); }
+.faq summary { cursor: pointer; font-weight: 700; padding: 12px 0; min-height: 44px; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font: 800 22px Archivo, sans-serif; color: var(--grow); line-height: 1; }
+.faq details[open] summary::after { content: "–"; }
+.faq details p { color: var(--mut); padding-bottom: 8px; }
+
+/* Final + footer */
+.final { background: var(--turf); color: #f3faf4; text-align: center; }
+.final .lede { margin: 8px auto 26px; }
+.final .card { text-align: left; }
+.foot { padding: 24px max(5vw, 18px); font-size: 15px; color: var(--mut); }
+.foot-row { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+/* Privacy page */
+.doc { max-width: 720px; margin: 0 auto; padding: 48px max(5vw, 18px) 80px; }
+.doc h1 { font-size: 40px; margin-bottom: 8px; }
+.doc h2 { font-size: 22px; margin: 28px 0 8px; }
+.doc ul { padding-left: 20px; }
+.doc-top { background: var(--turf); padding: 0 max(5vw, 18px); }
+
+@media (max-width: 900px) {
+  .hero-grid, .two { grid-template-columns: minmax(0, 1fr); }
+  .wheel { max-width: 300px; }
+  .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .wl-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .wl-email { grid-column: 1 / -1; }
+  .steps, .features { grid-template-columns: minmax(0, 1fr); }
+  .nav-cta { padding: 8px 12px; font-size: 15px; }
+  .wheel { max-width: 240px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
-<main>
-  <p class="brand">Yard Year</p>
-  <h1>A year-round plan for your lawn.</h1>
-  <p>Yard Year tells you what to do each month: when to fertilize, how much to use, what to watch for, and which local rules apply. It's based on your yard, your grass and where you live.</p>
-  <p>We're starting with a Florida beta. Join the list and we'll let you know when it opens in your area.</p>
-
-  <div class="card">
-    <form id="wl" action="https://formspree.io/f/xoedgodj" method="POST" novalidate>
-      <div class="row">
-        <div>
-          <label for="email">Email</label>
-          <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
-        </div>
-        <div>
-          <label for="zip">ZIP code</label>
-          <input id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" pattern="[0-9]{5}" required placeholder="33801">
-        </div>
-      </div>
-      <input type="hidden" name="_subject" value="Yard Year waitlist signup">
-      <input class="gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button type="submit">Join the waitlist</button>
-      <p class="note" id="note" aria-live="polite">Just your email and ZIP. No spam.</p>
-    </form>
-  </div>
-</main>
-<footer>© 2026 Yard Year · Lakeland, Florida</footer>
-
+<div hidden=""></div><header class="hero"><nav class="top"><a class="brand" aria-label="Yard Year home" href="/"><span class="mark" aria-hidden="true"></span>Yard Year</a><a href="#join" class="nav-cta">Join the waitlist</a></nav><div class="hero-grid"><div class="hero-copy"><p class="eyebrow">Florida beta coming soon</p><h1>A year-round plan for your lawn, built from your yard.</h1><p class="lede">Yard Year uses photos and a satellite view of your yard to tell you what to do each month: when to feed, how much to use, what to watch for, and which local rules apply.</p><div class="card" id="join"><form class="wl" action="https://formspree.io/f/xoedgodj" method="POST" novalidate data-source="hero"><div class="wl-row"><div class="wl-field wl-email"><label for="hero-email">Email</label><input id="hero-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div><div class="wl-field wl-zip"><label for="hero-zip">ZIP code</label><input id="hero-zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" pattern="[0-9]{5}" required placeholder="33801"></div><div class="wl-field wl-grass"><label for="hero-grass">Grass type</label><select id="hero-grass" name="grass"><option value="Not sure">Not sure</option><option value="St. Augustine">St. Augustine</option><option value="Bahia">Bahia</option><option value="Zoysia">Zoysia</option><option value="Bermuda">Bermuda</option><option value="Centipede">Centipede</option><option value="Tall fescue">Tall fescue</option><option value="Kentucky bluegrass">Kentucky bluegrass</option><option value="Something else">Something else</option></select></div></div><input type="hidden" name="source" value="hero"><input type="hidden" name="florida" value=""><input type="hidden" name="_subject" value="Yard Year waitlist signup"><div class="hp" aria-hidden="true"><label for="hero-gotcha">Company</label><input id="hero-gotcha" name="_gotcha" tabindex="-1" autocomplete="off"></div><button type="submit">Join the waitlist</button><p class="wl-msg" aria-live="polite">Free beta. Just your email and ZIP. No spam.</p></form></div></div><div class="hero-art"><svg viewBox="0 0 320 320" role="img" aria-labelledby="wheel-title" class="wheel"><title id="wheel-title">A year of lawn care as a wheel: dormant in winter, growing spring through fall, feeding in April, June, August and October</title><g><path d="M161.90393780327622 24.01332778231074A136 136 0 0 1 226.3444776039819 41.28011838173545L200.97747146128293 86.67301429460132A84 84 0 0 0 161.1759615843765 76.00823186554487Z" fill="#d8cc9f"></path><text x="190.28182827699493" y="50.98667832417901" text-anchor="middle" class="wl-lbl" fill="#2a2a14">Jan</text></g><g><path d="M229.64219461370732 43.184056185011656A136 136 0 0 1 276.8159438149883 90.35780538629264L232.1510241210222 116.9857033268278A84 84 0 0 0 203.01429667317217 87.84897587897778Z" fill="#d8cc9f"></path><text x="242.73149339882605" y="81.26850660117394" text-anchor="middle" class="wl-lbl" fill="#2a2a14">Feb</text></g><g><path d="M278.71988161826454 93.6555223960181A136 136 0 0 1 295.98667221768926 158.0960621967238L243.99176813445513 158.82403841562353A84 84 0 0 0 233.32698570539867 119.02252853871707Z" fill="#9cc86a"></path><text x="273.013321675821" y="133.71817172300507" text-anchor="middle" class="wl-lbl" fill="#2a2a14">Mar</text></g><g><path d="M295.98667221768926 161.9039378032762A136 136 0 0 1 278.71988161826454 226.3444776039819L233.32698570539867 200.97747146128293A84 84 0 0 0 243.99176813445513 161.17596158437647Z" fill="#3d8c52"></path><text x="273.013321675821" y="194.28182827699493" text-anchor="middle" class="wl-lbl" fill="#ffffff">Apr</text><circle cx="250.79702767117243" cy="184.32899023963694" r="6" fill="#f2b705"></circle><path d="M304.98579023209516 162.02993368731654A145 145 0 0 1 286.5763443724144 230.7349209748336" fill="none" stroke="#f2b705" stroke-width="6" stroke-linecap="round"></path></g><g><path d="M276.8159438149884 229.64219461370732A136 136 0 0 1 229.64219461370732 276.8159438149884L203.01429667317217 232.1510241210222A84 84 0 0 0 232.1510241210222 203.01429667317217Z" fill="#3d8c52"></path><text x="242.73149339882605" y="246.73149339882605" text-anchor="middle" class="wl-lbl" fill="#ffffff">May</text></g><g><path d="M226.3444776039819 278.71988161826454A136 136 0 0 1 161.90393780327622 295.98667221768926L161.1759615843765 243.99176813445513A84 84 0 0 0 200.97747146128293 233.32698570539867Z" fill="#2a6b3d"></path><text x="190.28182827699493" y="277.013321675821" text-anchor="middle" class="wl-lbl" fill="#ffffff">Jun</text><circle cx="184.32899023963694" cy="250.79702767117243" r="6" fill="#f2b705"></circle></g><g><path d="M158.0960621967238 295.98667221768926A136 136 0 0 1 93.65552239601806 278.7198816182645L119.02252853871704 233.32698570539867A84 84 0 0 0 158.82403841562353 243.99176813445513Z" fill="#2a6b3d"></path><text x="129.71817172300507" y="277.013321675821" text-anchor="middle" class="wl-lbl" fill="#ffffff">Jul</text></g><g><path d="M90.35780538629265 276.8159438149883A136 136 0 0 1 43.18405618501167 229.64219461370737L87.8489758789778 203.0142966731722A84 84 0 0 0 116.98570332682782 232.1510241210222Z" fill="#2a6b3d"></path><text x="77.26850660117395" y="246.73149339882605" text-anchor="middle" class="wl-lbl" fill="#ffffff">Aug</text><circle cx="93.53196256846454" cy="226.4680374315355" r="6" fill="#f2b705"></circle></g><g><path d="M41.28011838173552 226.34447760398197A136 136 0 0 1 24.01332778231074 161.9039378032762L76.00823186554487 161.17596158437647A84 84 0 0 0 86.67301429460134 200.977471461283Z" fill="#2a6b3d"></path><text x="46.986678324179024" y="194.28182827699496" text-anchor="middle" class="wl-lbl" fill="#ffffff">Sep</text></g><g><path d="M24.01332778231074 158.09606219672384A136 136 0 0 1 41.280118381735505 93.65552239601806L86.67301429460134 119.02252853871704A84 84 0 0 0 76.00823186554487 158.82403841562356Z" fill="#3d8c52"></path><text x="46.98667832417901" y="133.71817172300507" text-anchor="middle" class="wl-lbl" fill="#ffffff">Oct</text><circle cx="69.20297232882758" cy="135.67100976036303" r="6" fill="#f2b705"></circle></g><g><path d="M43.184056185011656 90.35780538629265A136 136 0 0 1 90.35780538629258 43.18405618501171L116.98570332682777 87.84897587897783A84 84 0 0 0 87.84897587897778 116.98570332682782Z" fill="#3d8c52"></path><text x="77.26850660117393" y="81.26850660117395" text-anchor="middle" class="wl-lbl" fill="#ffffff">Nov</text></g><g><path d="M93.65552239601807 41.28011838173549A136 136 0 0 1 158.09606219672375 24.01332778231074L158.82403841562348 76.00823186554487A84 84 0 0 0 119.02252853871704 86.67301429460133Z" fill="#d8cc9f"></path><text x="129.71817172300507" y="50.98667832417901" text-anchor="middle" class="wl-lbl" fill="#2a2a14">Dec</text></g><text x="160" y="154" text-anchor="middle" class="wl-center">April</text><text x="160" y="176" text-anchor="middle" class="wl-sub">First feeding</text></svg><p class="art-note">Sample year for St. Augustine in Central Florida. Yellow dots are feeding months.</p></div></div></header><main><section class="band sample"><div class="wrap two"><div><h2>Each month, a short list for your yard.</h2><p class="lede-dark">Not a generic article. The tasks, amounts and timing are worked out from your grass, your lawn&#x27;s size and the weather where you live.</p><p class="small muted">Sample plan: St. Augustine in Lakeland, Florida, in April.</p></div><div class="phone" aria-label="Sample April plan"><div class="phone-head"><span>April</span><span class="muted small">Growing season</span></div><ul class="tasks"><li><span class="tag tag-feed">feed</span><div><b>First feeding of the year</b><span>Up to 1 lb of nitrogen per 1,000 sq ft. For a 15-0-15 bag on your 4,200 sq ft lawn: 28 lb.</span></div></li><li><span class="tag tag-pest">pest</span><div><b>Start checking for chinch bugs</b><span>Look at yellow, dry-looking patches in full sun near the driveway. Part the grass at the edge and look for tiny black insects.</span></div></li><li><span class="tag tag-mow">mow</span><div><b>Mow weekly at 3.5 to 4 inches</b><span>Leave the clippings. They return nitrogen to the soil.</span></div></li><li><span class="tag tag-water">water</span><div><b>Water only when it wilts</b><span>1/2 to 3/4 inch on your allowed days. Folded, blue-gray blades mean it&#x27;s time.</span></div></li></ul></div></div></section><section class="band"><div class="wrap"><h2>How it works</h2><ol class="steps"><li><span class="step-n" aria-hidden="true">1</span><h3>Tell us where you are</h3><p>Your ZIP code and grass type set your climate, your timing and the fertilizer rules where you live.</p></li><li><span class="step-n" aria-hidden="true">2</span><h3>Map your yard</h3><p>Trace your lawn on a satellite view to get its square footage, and add a few photos.</p></li><li><span class="step-n" aria-hidden="true">3</span><h3>Follow the plan</h3><p>Each month you get the tasks for your yard, with a reminder when the timing matters.</p></li></ol></div></section><section class="band tint"><div class="wrap"><h2>What the beta includes</h2><div class="features"><div class="feature"><h3>Photo check</h3><p>Take a picture of a problem spot. Get the likely cause, how sure we are, and a quick test to confirm it before you buy anything.</p></div><div class="feature"><h3>Exact fertilizer amounts</h3><p>Enter the numbers on the bag. Get the pounds of product for your lawn&#x27;s real square footage.</p></div><div class="feature"><h3>Your local rules</h3><p>Fertilizer rules change by state, county and city. You see the ones that apply to you, with the source. Where we can&#x27;t confirm one, we tell you who to call.</p></div><div class="feature"><h3>Timing that follows the weather</h3><p>Reminders are based on soil temperature and frost dates where you live, not a generic calendar.</p></div><div class="feature"><h3>Measure from above</h3><p>Trace your lawn on a satellite view. No tape measure, no guessing at square footage.</p></div><div class="feature"><h3>Nitrogen log</h3><p>Record what you put down and stay within the yearly amount recommended for your grass.</p></div></div></div></section><section class="band"><div class="wrap two"><div><h2>Starting in Florida. Built for the whole country.</h2><p>Lawn care depends on where you live. A St. Augustine lawn in Tampa and a fescue lawn in Ohio need different things in different months, under different rules. So we&#x27;re launching one region at a time, starting with Florida, and adding areas once their timing and rules are researched.</p></div><div class="faq"><details><summary>When does the beta start?</summary><p>We&#x27;re building it now, starting with Florida homeowners. People on the waitlist get invited first.</p></details><details><summary>I&#x27;m not in Florida. Should I sign up?</summary><p>Yes. Your ZIP code tells us where to go next. We add regions one at a time, and only after the local timing and rules are researched.</p></details><details><summary>Is it free?</summary><p>The beta is free.</p></details><details><summary>Which grasses does it cover?</summary><p>The Florida beta covers St. Augustine, Bahia, Zoysia, Bermuda and Centipede. Cool-season grasses like tall fescue and Kentucky bluegrass come with northern regions.</p></details><details><summary>Where does the advice come from?</summary><p>From land-grant university extension services, like UF/IFAS in Florida. They research lawns in your climate, and their recommendations are public.</p></details><details><summary>What do you do with my email?</summary><p>We use it to invite you to the beta and send occasional updates. We don&#x27;t sell it.</p></details></div></div></section><section class="band final"><div class="wrap narrow"><h2>Get on the list.</h2><p class="lede">We&#x27;ll invite you when the beta opens in your area.</p><div class="card"><form class="wl" action="https://formspree.io/f/xoedgodj" method="POST" novalidate data-source="footer"><div class="wl-row"><div class="wl-field wl-email"><label for="footer-email">Email</label><input id="footer-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div><div class="wl-field wl-zip"><label for="footer-zip">ZIP code</label><input id="footer-zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" pattern="[0-9]{5}" required placeholder="33801"></div><div class="wl-field wl-grass"><label for="footer-grass">Grass type</label><select id="footer-grass" name="grass"><option value="Not sure">Not sure</option><option value="St. Augustine">St. Augustine</option><option value="Bahia">Bahia</option><option value="Zoysia">Zoysia</option><option value="Bermuda">Bermuda</option><option value="Centipede">Centipede</option><option value="Tall fescue">Tall fescue</option><option value="Kentucky bluegrass">Kentucky bluegrass</option><option value="Something else">Something else</option></select></div></div><input type="hidden" name="source" value="footer"><input type="hidden" name="florida" value=""><input type="hidden" name="_subject" value="Yard Year waitlist signup"><div class="hp" aria-hidden="true"><label for="footer-gotcha">Company</label><input id="footer-gotcha" name="_gotcha" tabindex="-1" autocomplete="off"></div><button type="submit">Join the waitlist</button><p class="wl-msg" aria-live="polite">Free beta. Just your email and ZIP. No spam.</p></form></div></div></section></main><footer class="foot"><div class="wrap foot-row"><span>© 2026 Yard Year · Built in Lakeland, Florida</span><a href="/privacy.html">Privacy</a></div></footer>
 <script>
 {
-  const form = document.getElementById("wl");
-  const note = document.getElementById("note");
-  const btn = form.querySelector("button");
-  const fail = (msg) => { note.textContent = msg; note.className = "note err"; };
-
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const email = form.email.value.trim();
-    const zip = form.zip.value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return fail("Enter a valid email address.");
-    if (!/^\d{5}$/.test(zip)) return fail("Enter a 5-digit ZIP code.");
-    form._subject.value = "Yard Year waitlist: " + zip;
-    btn.disabled = true;
-    btn.textContent = "Adding you…";
-    try {
-      const res = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
-      if (!res.ok) throw new Error();
-      form.parentElement.innerHTML = '<div class="done" role="status"><strong>You\'re on the list.</strong><p>We\'ll email you when the beta opens in your area.</p></div>';
-    } catch {
-      btn.disabled = false;
-      btn.textContent = "Join the waitlist";
-      fail("Something went wrong. Please try again.");
-    }
+  const isFL = (z) => /^\d{5}$/.test(z) && +z >= 32004 && +z <= 34997;
+  const emailOK = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
+  document.querySelectorAll("form.wl").forEach((form) => {
+    const msg = form.querySelector(".wl-msg");
+    const btn = form.querySelector("button");
+    const fail = (t) => { msg.textContent = t; msg.className = "wl-msg err"; };
+    form.zip.addEventListener("input", () => { form.zip.value = form.zip.value.replace(/\D/g, ""); });
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = form.email.value.trim(), zip = form.zip.value.trim();
+      if (!emailOK(email)) return fail("Enter a valid email address.");
+      if (!/^\d{5}$/.test(zip)) return fail("Enter a 5-digit ZIP code.");
+      const fl = isFL(zip);
+      form.florida.value = fl ? "yes" : "no";
+      form._subject.value = "Yard Year waitlist: " + zip + (fl ? " (Florida)" : "");
+      btn.disabled = true; btn.textContent = "Adding you\u2026";
+      try {
+        const res = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error((data.errors && data.errors[0] && data.errors[0].message) || "");
+        const done = document.createElement("div");
+        done.className = "form-done"; done.setAttribute("role", "status");
+        const t = document.createElement("p"); t.className = "done-title"; t.textContent = "You\u2019re on the list.";
+        const p = document.createElement("p");
+        p.textContent = fl ? "The beta starts in Florida, so you\u2019ll be one of the first invited. Watch your inbox."
+                           : "We\u2019re starting in Florida and adding regions one at a time. We\u2019ll email you when your area opens.";
+        done.append(t, p); form.replaceWith(done);
+      } catch (err) {
+        btn.disabled = false; btn.textContent = "Join the waitlist";
+        fail(err.message || "Something went wrong. Try again.");
+      }
+    });
   });
 }
 </script>

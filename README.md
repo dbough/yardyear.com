@@ -1,16 +1,17 @@
 # yardyear.com
 
-One-page waitlist site for Yard Year. Visitors enter their email and ZIP, and Formspree emails each signup to Dan. The app lives in [dbough/yardyear](https://github.com/dbough/yardyear).
+Waitlist site for Yard Year. Visitors enter their email, ZIP and (optionally) grass type, and Formspree emails each signup to Dan. The app lives in [dbough/yardyear](https://github.com/dbough/yardyear).
 
 ## Files
 
-- `index.html`: the whole site (page, styles and form script)
+- `index.html`: the landing page (styles and form script included)
+- `privacy.html`: privacy policy for the waitlist
 - `CNAME`: the custom domain, yardyear.com
 - `.github/workflows/pages.yml`: deploys the site to GitHub Pages
 
 ## Hosting (GitHub Pages via GitHub Actions)
 
-Every push to `main` runs the workflow, which publishes `index.html` and `CNAME`. You can also run it by hand from the Actions tab.
+Every push to `main` runs the workflow, which publishes `index.html`, `privacy.html` and `CNAME`. You can also run it by hand from the Actions tab.
 
 One-time setup:
 
@@ -21,4 +22,4 @@ One-time setup:
 
 ## Form
 
-Posts to `https://formspree.io/f/xoedgodj` with `email` and `zip`. The email subject is "Yard Year waitlist: ZIP". `_gotcha` is Formspree's spam trap. Without JavaScript the form still posts and Formspree shows its own thank-you page.
+Both forms on the page post to `https://formspree.io/f/xoedgodj` with `email`, `zip`, `grass`, `florida` (yes/no, from ZIPs 32004 to 34997) and `source` (`hero` or `footer`). The email subject is "Yard Year waitlist: ZIP", with "(Florida)" added when it applies. `_gotcha` is Formspree's spam trap. Without JavaScript the forms still post and Formspree shows its own thank-you page.
